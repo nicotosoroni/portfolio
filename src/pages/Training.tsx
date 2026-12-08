@@ -1,89 +1,164 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { exerciseData } from './Excercises/Exercises';
+import TheoryView from './Theory/TheoryView';
+import '../styles/guide-theme.css';
+
+type TrainingTab = 'ejercicios' | 'teoria';
+
+const tabs: { id: TrainingTab; label: string }[] = [
+  { id: 'ejercicios', label: 'Ejercicios' },
+  { id: 'teoria', label: 'Teoría' },
+];
+
+const resources: { title: string; description: string }[] = [
+  {
+    title: '1. Build Real Projects',
+    description:
+      'Clone popular websites (Airbnb, Netflix, Amazon) components. Build your own portfolio website with a blog and projects showcase.',
+  },
+  {
+    title: '2. Learn Dev Tools',
+    description:
+      'Master browser DevTools: debugging, inspecting network, profiling performance. Learn Chrome Lighthouse for performance and accessibility audits.',
+  },
+  {
+    title: '3. Code Challenges Platforms',
+    description: 'LeetCode Frontend Mentor Codewars HackerRank freeCodeCamp',
+  },
+  {
+    title: '4. Study Design Systems',
+    description:
+      'Learn how companies like Airbnb or Shopify manage components. Try building your own component library with Storybook.',
+  },
+  {
+    title: '5. Version Control',
+    description:
+      'Practice Git workflows (merge, rebase, branches). Host your code on GitHub and write meaningful commit messages.',
+  },
+  {
+    title: '6. Collaborate',
+    description:
+      'Contribute to open-source projects. Pair programming with other developers or study groups.',
+  },
+  {
+    title: '7. Stay Updated',
+    description:
+      'Follow blogs like CSS-Tricks, Smashing Magazine, React Blog. Subscribe to newsletters like Frontend Focus, React Status, etc.',
+  },
+  {
+    title: '8. Write Clean Code',
+    description:
+      'Read Robert C. Martin’s Clean Code . Refactor old code and practice readability over cleverness.',
+  },
+];
 
 const Training = () => {
   const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState<TrainingTab>('ejercicios');
 
   const goToHome = () => {
     navigate('/');
   };
 
   return (
-    <div className="flex flex-col items-center justify-center  bg-gray-800">
-      <h1 className="text-4xl text-red font-bold text-amber-300 mb-4">
-        Training Page
-      </h1>
-      <p className="text-lg text-amber-100">This is the training page.</p>
-      <div className="mt-8">
-        {exerciseData.map((topic) => (
-          <section
-            key={topic.topic}
-            className="bg-gray-700 rounded-lg shadow-md overflow-hidden border border-gray-900 mb-4"
+    <div className="guide-theme">
+      <main>
+        <header className="hero">
+          <div className="eyebrow">Entrenamiento · Fullstack</div>
+          <h1>
+            Training <span>Page</span>
+          </h1>
+          <p className="lead">This is the training page.</p>
+        </header>
+
+        <div className="tabs" role="tablist" aria-label="Secciones de entrenamiento">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-selected={activeTab === tab.id}
+              aria-controls={`panel-${tab.id}`}
+              onClick={() => setActiveTab(tab.id)}
+              className="tab"
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {activeTab === 'ejercicios' && (
+          <div
+            role="tabpanel"
+            id="panel-ejercicios"
+            aria-labelledby="tab-ejercicios"
           >
-            <h2 className="bg-teal-800 text-white text-xl font-semibold px-6 py-4">
-              {topic.topic}
-            </h2>
-            <div className="p-6 space-y-8">
-              {Object.entries(topic.difficulties).map(
-                ([difficulty, exercises]) => (
-                  <div key={difficulty} className="space-y-3">
-                    <h3
-                      className={`font-semibold text-lg ${
-                        difficulty === 'Easy'
-                          ? 'text-green-600'
-                          : difficulty === 'Medium'
-                          ? 'text-yellow-600'
-                          : difficulty === 'Hard'
-                          ? 'text-orange-600'
-                          : 'text-red-600'
-                      }`}
-                    >
-                      {difficulty}
-                    </h3>
-                    <ul className="space-y-2 ml-4 list-disc list-inside">
-                      {exercises.map((ex, index) => (
-                        <li key={index} className="text-gray-200">
-                          <span className="font-medium">{ex.title}</span>
-                          {`${ex.title === '' ? '' : ':'}`} {ex.description}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )
-              )}
-            </div>
-          </section>
-        ))}
-      </div>
-      <b>1. Build Real Projects</b> Clone popular websites (Airbnb, Netflix,
-      Amazon) components. Build your own portfolio website with a blog and
-      projects showcase.
-      <br />
-      <b>2. Learn Dev Tools</b> Master browser DevTools: debugging, inspecting
-      network, profiling performance. Learn Chrome Lighthouse for performance
-      and accessibility audits.
-      <br />
-      <b>3. Code Challenges Platforms</b> LeetCode Frontend Mentor Codewars
-      HackerRank freeCodeCamp
-      <br />
-      <b>4. Study Design Systems</b> Learn how companies like Airbnb or Shopify
-      manage components. Try building your own component library with Storybook.
-      <br />
-      <b>5. Version Control</b> Practice Git workflows (merge, rebase,
-      branches). Host your code on GitHub and write meaningful commit messages.
-      <br />
-      <b>6. Collaborate</b> Contribute to open-source projects. Pair programming
-      with other developers or study groups.
-      <br />
-      <b>7. Stay Updated</b> Follow blogs like CSS-Tricks, Smashing Magazine,
-      React Blog. Subscribe to newsletters like Frontend Focus, React Status,
-      etc.
-      <br />
-      <b>8. Write Clean Code</b> Read Robert C. Martin’s Clean Code . Refactor
-      old code and practice readability over cleverness.
+            {exerciseData.map((topic, index) => (
+              <section key={topic.topic} className="category">
+                <div className="section-head">
+                  <span className="num">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h2>{topic.topic}</h2>
+                </div>
+                <div className="cards">
+                  {Object.entries(topic.difficulties).map(
+                    ([difficulty, exercises]) => (
+                      <article key={difficulty}>
+                        <h3
+                          className={`difficulty ${difficulty.toLowerCase()}`}
+                        >
+                          {difficulty}
+                        </h3>
+                        <ul className="exercises">
+                          {exercises.map((ex, exIndex) => (
+                            <li key={exIndex}>
+                              {ex.title !== '' && <strong>{ex.title}: </strong>}
+                              {ex.description}
+                            </li>
+                          ))}
+                        </ul>
+                      </article>
+                    )
+                  )}
+                </div>
+              </section>
+            ))}
+
+            <section className="category">
+              <div className="section-head">
+                <h2>Recursos</h2>
+              </div>
+              <div className="cards">
+                {resources.map((resource) => (
+                  <article key={resource.title}>
+                    <h3>{resource.title}</h3>
+                    <p>{resource.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {activeTab === 'teoria' && (
+          <div role="tabpanel" id="panel-teoria" aria-labelledby="tab-teoria">
+            <TheoryView />
+          </div>
+        )}
+
+        <footer>
+          Entrenamiento para entrevistas técnicas · Practicá cada ejercicio y repasá
+          la teoría antes de cada entrevista.
+        </footer>
+      </main>
+
       <button
+        type="button"
+        className="home-fab"
         onClick={goToHome}
-        className="fixed bottom-6 right-6 w-14 h-14 bg-blue-500 hover:bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
         aria-label="Go to home page"
       >
         <svg

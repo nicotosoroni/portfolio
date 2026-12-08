@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 
 interface KeyboardShortcutOptions {
   /**
-   * Array of keys that need to be pressed simultaneously
+   * Keys that must be pressed one after another, in this order
    * Example: ['n', 'f', 't']
    */
   keyCombination: string[];
@@ -33,8 +33,13 @@ interface KeyboardShortcutOptions {
   onTrigger?: () => void;
 }
 
+// Max time between two keys of the same sequence
+const SEQUENCE_TIMEOUT_MS = 1200;
+const MODIFIER_KEYS = ['shift', 'control', 'alt', 'meta'];
+
 /**
- * Custom hook for handling keyboard shortcuts with navigation
+ * Custom hook for handling keyboard shortcuts with navigation.
+ * Keys must be pressed in the given order (T → F → N is not N → F → T).
  * @param options Configuration options for the keyboard shortcut
  */
 export const useKeyboardShortcut = (options: KeyboardShortcutOptions): void => {
@@ -48,54 +53,55 @@ export const useKeyboardShortcut = (options: KeyboardShortcutOptions): void => {
   } = options;
 
   const navigate = useNavigate();
+  // Joined string keeps the effect stable when callers pass a new array literal
+  const combination = keyCombination.join(',');
 
   useEffect(() => {
-    const keysPressed = new Set<string>();
+    const expected = combination.split(',').map((key) => key.toLowerCase());
+    let buffer: string[] = [];
+    let lastKeyTime = 0;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Add the pressed key to our set (lowercase for consistency)
-      keysPressed.add(e.key.toLowerCase());
+      if (e.repeat) return;
 
-      // Check if all required keys are pressed simultaneously
-      const allKeysPressed = keyCombination.every((key) =>
-        keysPressed.has(key.toLowerCase())
-      );
+      // Ignore shortcuts while the user is typing in a field
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.isContentEditable ||
+          ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+      ) {
+        buffer = [];
+        return;
+      }
 
-      // Check modifier key conditions
+      const key = e.key.toLowerCase();
+      if (MODIFIER_KEYS.includes(key)) return;
+
+      const now = Date.now();
+      if (now - lastKeyTime > SEQUENCE_TIMEOUT_MS) buffer = [];
+      lastKeyTime = now;
+      buffer = [...buffer, key].slice(-expected.length);
+
+      const sequenceMatched =
+        buffer.length === expected.length &&
+        expected.every((expectedKey, index) => buffer[index] === expectedKey);
+
       const modifierConditionsMet =
         (!withCtrl || e.ctrlKey) &&
         (!withAlt || e.altKey) &&
         (!withShift || e.shiftKey);
 
-      if (allKeysPressed && modifierConditionsMet) {
-        // Execute callback if provided
+      if (sequenceMatched && modifierConditionsMet) {
+        buffer = [];
         onTrigger?.();
-        // Navigate to target path
         navigate(targetPath);
       }
     };
 
-    const handleKeyUp = (e: KeyboardEvent) => {
-      // Remove the released key from our set
-      keysPressed.delete(e.key.toLowerCase());
-    };
-
-    // Add event listeners
     window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('keyup', handleKeyUp);
-
-    // Cleanup function to remove event listeners
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('keyup', handleKeyUp);
     };
-  }, [
-    navigate,
-    keyCombination,
-    targetPath,
-    withCtrl,
-    withAlt,
-    withShift,
-    onTrigger,
-  ]);
+  }, [navigate, combination, targetPath, withCtrl, withAlt, withShift, onTrigger]);
 };
