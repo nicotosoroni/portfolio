@@ -61,7 +61,8 @@
 .guide-theme .difficulty.medium { color: var(--yellow); }
 .guide-theme .difficulty.hard { color: var(--orange); }
 .guide-theme .difficulty.advanced { color: var(--purple); }
-.guide-theme .exercises { margin: 0; padding-left: 18px; color: var(--muted); font-size: .91rem; }
+.guide-theme .exercises { margin: 0; padding-left: 18px; color: var(--muted); font-size: .91rem; list-style: disc; list-style-position: outside; }
+.guide-theme .carousel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .guide-theme .exercises li { margin-bottom: 6px; }
 .guide-theme .exercises strong { color: var(--text); font-weight: 600; }
 .guide-theme footer { margin-top: 45px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }

@@ -100,7 +100,7 @@ const TheoryCarousel = ({ title, topics }: TheoryCarouselProps) => {
       <div
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+        className="carousel rounded-lg outline-none"
       >
         <div
           className="overflow-hidden"
