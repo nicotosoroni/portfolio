@@ -1,19 +1,24 @@
 // Types
-export interface TheoryTopic {
+export interface TheoryTopicText {
   title: string;
   summary: string;
-  bullets: string[];
+  bullets: readonly string[];
+}
+
+export interface TheoryTopic extends TheoryTopicText {
+  id: string;
 }
 
 export interface TheoryCategory {
   id: string;
   title: string;
-  topics: TheoryTopic[];
+  topics: readonly TheoryTopic[];
 }
 
 // HTML / CSS
-const htmlCssTopics: TheoryTopic[] = [
+const htmlCssTopics = [
   {
+    id: 'semantic-html',
     title: 'HTML semántico',
     summary:
       'Usar etiquetas con significado para que el contenido sea entendible por navegadores, buscadores y lectores de pantalla.',
@@ -24,6 +29,7 @@ const htmlCssTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'data-attributes',
     title: 'Data-attributes',
     summary:
       'Atributos data-* para guardar datos propios en el HTML sin ensuciar el DOM con atributos inventados.',
@@ -34,6 +40,7 @@ const htmlCssTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'box-model',
     title: 'Modelo de caja CSS',
     summary:
       'Cada elemento es una caja formada por content, padding, border y margin.',
@@ -44,6 +51,7 @@ const htmlCssTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'flexbox',
     title: 'Flexbox',
     summary:
       'Layout en una dimensión para alinear y distribuir elementos en fila o columna.',
@@ -54,6 +62,7 @@ const htmlCssTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'css-grid',
     title: 'CSS Grid',
     summary:
       'Layout en dos dimensiones con filas y columnas explícitas.',
@@ -64,6 +73,7 @@ const htmlCssTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'position',
     title: 'Position: static, relative, absolute, fixed',
     summary:
       'Cómo se posiciona un elemento respecto al flujo del documento y a sus ancestros.',
@@ -74,6 +84,7 @@ const htmlCssTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'media-queries',
     title: 'Media queries y viewport',
     summary:
       'Adaptar el diseño a distintos anchos de pantalla.',
@@ -84,6 +95,7 @@ const htmlCssTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'cascade-specificity',
     title: 'Cascada y especificidad',
     summary:
       'Cómo el navegador decide qué regla aplica cuando varias coinciden.',
@@ -93,11 +105,12 @@ const htmlCssTopics: TheoryTopic[] = [
       'Evitar !important salvo casos muy puntuales.',
     ],
   },
-];
+] as const satisfies readonly TheoryTopic[];
 
 // JavaScript / TypeScript
-const javascriptTopics: TheoryTopic[] = [
+const javascriptTopics = [
   {
+    id: 'scope-hoisting',
     title: 'Scope y hoisting',
     summary:
       'Dónde existe una variable y cuándo se declara en memoria antes de ejecutar el código.',
@@ -108,6 +121,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'closures',
     title: 'Closures',
     summary:
       'Una función recuerda las variables del entorno donde fue creada.',
@@ -118,6 +132,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'higher-order-functions',
     title: 'Funciones de orden superior',
     summary:
       'Funciones que reciben funciones como argumento o devuelven otra función.',
@@ -128,6 +143,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'event-loop',
     title: 'Event loop',
     summary:
       'Cómo se ejecuta el código asíncrono y en qué orden corren las tareas.',
@@ -138,6 +154,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'promises',
     title: 'Promesas',
     summary:
       'Objeto que representa un valor que estará disponible en el futuro.',
@@ -148,6 +165,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'async-await',
     title: 'async / await',
     summary:
       'Sintaxis que escribe código asíncrono como si fuera secuencial.',
@@ -158,6 +176,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'promise-combinators',
     title: 'Promise.all, allSettled, race y any',
     summary:
       'Combinadores para trabajar con varias promesas a la vez.',
@@ -168,6 +187,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'destructuring',
     title: 'Desestructuración',
     summary:
       'Extraer valores de objetos y arrays en variables con una sola línea.',
@@ -178,6 +198,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'spread-rest',
     title: 'Spread y rest',
     summary:
       'Operador ... para expandir valores o agruparlos.',
@@ -188,6 +209,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'object-iteration',
     title: 'Object.keys, values y entries',
     summary:
       'Métodos para recorrer las propiedades propias de un objeto.',
@@ -198,6 +220,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'object-building',
     title: 'Object.fromEntries y Object.assign',
     summary:
       'Construir objetos a partir de pares o combinar varios objetos.',
@@ -208,6 +231,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'map-set',
     title: 'Map y Set',
     summary:
       'Colecciones con claves de cualquier tipo y valores únicos.',
@@ -218,6 +242,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'default-rest-params',
     title: 'Parámetros por defecto y rest',
     summary:
       'Valores de respaldo y parámetros variables en funciones.',
@@ -228,6 +253,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'bind-call-apply',
     title: 'bind, call y apply',
     summary:
       'Controlar explícitamente el valor de this en una función.',
@@ -238,6 +264,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'optional-chaining',
     title: 'Optional chaining y nullish coalescing',
     summary:
       'Acceder a propiedades que pueden no existir sin errores y dar valores por defecto.',
@@ -248,6 +275,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'ts-generics',
     title: 'TypeScript: genéricos',
     summary:
       'Escribir funciones y tipos reutilizables que mantienen la información del tipo.',
@@ -258,6 +286,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'ts-utility-types',
     title: 'TypeScript: utility types',
     summary:
       'Tipos predefinidos para transformar otros tipos.',
@@ -268,6 +297,7 @@ const javascriptTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'ts-narrowing',
     title: 'TypeScript: narrowing y type guards',
     summary:
       'Reducir un tipo amplio a uno más específico dentro de un bloque de código.',
@@ -277,11 +307,12 @@ const javascriptTopics: TheoryTopic[] = [
       'Uniones discriminadas con un campo literal permiten switch exhaustivo.',
     ],
   },
-];
+] as const satisfies readonly TheoryTopic[];
 
 // React
-const reactTopics: TheoryTopic[] = [
+const reactTopics = [
   {
+    id: 'virtual-dom',
     title: 'DOM y Virtual DOM',
     summary:
       'El DOM es el árbol real del navegador; React mantiene una copia virtual para calcular cambios.',
@@ -292,6 +323,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'class-function-components',
     title: 'Componentes de clase y funcionales',
     summary:
       'Dos formas de definir componentes; hoy las funcionales con hooks son el estándar.',
@@ -302,6 +334,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'props',
     title: 'Props',
     summary:
       'Datos que un componente padre pasa a un hijo.',
@@ -312,6 +345,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'stateless-components',
     title: 'Componentes stateless',
     summary:
       'Componentes que no manejan estado propio y solo renderizan lo que reciben.',
@@ -322,6 +356,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'hoc',
     title: 'HOC (Higher-Order Components)',
     summary:
       'Función que recibe un componente y devuelve otro con funcionalidad extra.',
@@ -332,6 +367,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'hooks-rules',
     title: 'Hooks y sus reglas',
     summary:
       'Funciones que permiten usar estado y ciclo de vida en componentes funcionales.',
@@ -342,6 +378,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'children-composition',
     title: 'children (composición)',
     summary:
       'La prop children permite pasar contenido anidado dentro de un componente.',
@@ -352,6 +389,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'use-state',
     title: 'useState',
     summary:
       'Hook para guardar estado local que, al cambiar, vuelve a renderizar el componente.',
@@ -362,6 +400,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'use-effect',
     title: 'useEffect',
     summary:
       'Hook para sincronizar el componente con sistemas externos (red, DOM, timers).',
@@ -372,6 +411,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'use-memo',
     title: 'useMemo',
     summary:
       'Memoiza el resultado de un cálculo costoso entre renders.',
@@ -382,6 +422,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'use-callback',
     title: 'useCallback',
     summary:
       'Memoiza una función entre renders para mantener la misma referencia.',
@@ -392,6 +433,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'context-api',
     title: 'Context API',
     summary:
       'Compartir datos entre componentes sin pasar props por cada nivel.',
@@ -402,6 +444,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'react-performance',
     title: 'Performance en React',
     summary:
       'Técnicas para evitar re-renders y trabajo innecesario.',
@@ -412,6 +455,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'conditional-lists',
     title: 'Renderizado condicional y listas',
     summary:
       'Mostrar elementos según una condición y renderizar colecciones.',
@@ -422,6 +466,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'routing',
     title: 'Routing',
     summary:
       'Navegación entre vistas dentro de una aplicación de una sola página.',
@@ -432,6 +477,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'error-handling',
     title: 'Manejo de errores',
     summary:
       'Capturar errores de render para que no rompan toda la aplicación.',
@@ -442,6 +488,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'state-management',
     title: 'Gestión de estado: Context, Redux, Zustand y TanStack Query',
     summary:
       'Herramientas para compartir estado entre componentes según su tipo.',
@@ -452,6 +499,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'react-lazy',
     title: 'React.lazy',
     summary:
       'Cargar componentes bajo demanda para reducir el bundle inicial.',
@@ -462,6 +510,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'suspense',
     title: 'Suspense',
     summary:
       'Muestra un fallback mientras un componente o dato aún no está listo.',
@@ -472,6 +521,7 @@ const reactTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'debounce',
     title: 'Debounce',
     summary:
       'Retrasar una acción hasta que el usuario deja de escribir o interactuar.',
@@ -481,11 +531,12 @@ const reactTopics: TheoryTopic[] = [
       'Diferente de throttle, que limita la frecuencia de ejecución.',
     ],
   },
-];
+] as const satisfies readonly TheoryTopic[];
 
 // Backend / Node
-const backendTopics: TheoryTopic[] = [
+const backendTopics = [
   {
+    id: 'http-rest',
     title: 'HTTP y REST',
     summary:
       'Protocolo base de la web y convenciones para diseñar APIs predecibles.',
@@ -496,6 +547,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'http-status-codes',
     title: 'Códigos de estado HTTP',
     summary:
       'Números que indican el resultado de una request.',
@@ -506,6 +558,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'node-event-loop',
     title: 'Node.js: event loop',
     summary:
       'Node ejecuta JavaScript en un hilo y delega la E/S de forma asíncrona.',
@@ -516,6 +569,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'streams',
     title: 'Streams',
     summary:
       'Procesar datos en pedazos sin cargar todo en memoria.',
@@ -526,6 +580,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'express-nest',
     title: 'Express y Nest: middlewares y módulos',
     summary:
       'Cómo se organiza el flujo de una request y cómo se conectan las piezas.',
@@ -536,6 +591,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'input-validation',
     title: 'Validación de entrada',
     summary:
       'Verificar que los datos que llegan al servidor sean correctos antes de procesarlos.',
@@ -546,6 +602,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'auth-jwt-sessions',
     title: 'Autenticación: JWT y sesiones',
     summary:
       'Formas de identificar al usuario en requests posteriores al login.',
@@ -556,6 +613,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'oauth-oidc',
     title: 'OAuth 2.0 y OpenID Connect',
     summary:
       'Estándares para delegar el login a un proveedor externo.',
@@ -566,6 +624,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'sql-indexes',
     title: 'SQL e índices',
     summary:
       'Modelar datos relacionales y acelerar consultas con índices.',
@@ -576,6 +635,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'transactions-acid',
     title: 'Transacciones y ACID',
     summary:
       'Agrupar operaciones para que se completen todas o ninguna.',
@@ -586,6 +646,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'nosql',
     title: 'NoSQL: documentos y clave-valor',
     summary:
       'Bases no relacionales para escalar escrituras o modelar datos sin esquema fijo.',
@@ -596,6 +657,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'orm-n-plus-one',
     title: 'ORM y problema N+1',
     summary:
       'Herramientas que mapean tablas a objetos y el error de consultas repetidas.',
@@ -606,6 +668,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'caching',
     title: 'Caché',
     summary:
       'Guardar resultados costosos para responder más rápido y reducir carga.',
@@ -616,6 +679,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'queues-jobs',
     title: 'Colas y jobs',
     summary:
       'Procesar tareas lentas en segundo plano, fuera de la request.',
@@ -626,6 +690,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'graphql',
     title: 'GraphQL',
     summary:
       'API con un solo endpoint donde el cliente pide exactamente los campos que necesita.',
@@ -636,6 +701,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'websockets',
     title: 'WebSockets',
     summary:
       'Conexión bidireccional persistente entre cliente y servidor.',
@@ -646,6 +712,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'rate-limiting',
     title: 'Rate limiting',
     summary:
       'Limitar cuántas requests puede hacer un cliente en un período.',
@@ -656,6 +723,7 @@ const backendTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'idempotency',
     title: 'Idempotencia',
     summary:
       'Que repetir la misma operación produzca el mismo resultado.',
@@ -665,11 +733,12 @@ const backendTopics: TheoryTopic[] = [
       'El servidor guarda la respuesta de la primera ejecución.',
     ],
   },
-];
+] as const satisfies readonly TheoryTopic[];
 
 // Transversal / Others
-const transversalTopics: TheoryTopic[] = [
+const transversalTopics = [
   {
+    id: 'polling-sse',
     title: 'Polling, long polling y SSE',
     summary:
       'Formas de obtener datos actualizados sin que el usuario recargue.',
@@ -680,6 +749,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'cors',
     title: 'CORS',
     summary:
       'Mecanismo del navegador que controla qué orígenes pueden leer respuestas de otro dominio.',
@@ -690,6 +760,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'ssr-ssg',
     title: 'SSR y SSG',
     summary:
       'Generar el HTML en el servidor o en el build, en lugar de en el navegador.',
@@ -700,6 +771,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'core-web-vitals',
     title: 'Core Web Vitals',
     summary:
       'Métricas de Google para medir la experiencia de carga e interacción.',
@@ -710,6 +782,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'owasp',
     title: 'Seguridad web: OWASP',
     summary:
       'Lista de los riesgos más comunes en aplicaciones web y cómo mitigarlos.',
@@ -720,6 +793,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'xss-csrf',
     title: 'XSS y CSRF',
     summary:
       'Dos ataques frecuentes: ejecutar código ajeno en el navegador y hacer requests en nombre del usuario.',
@@ -730,6 +804,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'git',
     title: 'Git: ramas, merge y rebase',
     summary:
       'Cómo integrar cambios sin perder historial y sin conflictos innecesarios.',
@@ -740,6 +815,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'docker-ci-cd',
     title: 'Docker y CI/CD',
     summary:
       'Empaquetar la aplicación y automatizar pruebas y despliegues.',
@@ -750,6 +826,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'solid',
     title: 'Principios SOLID',
     summary:
       'Cinco principios para que el código sea fácil de cambiar y extender.',
@@ -760,6 +837,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'design-patterns',
     title: 'Patrones de diseño',
     summary:
       'Soluciones probadas a problemas recurrentes de diseño.',
@@ -770,6 +848,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'architecture',
     title: 'Arquitectura: monolito vs microservicios',
     summary:
       'Elegir cuántos despliegues y equipos conviene según el tamaño del problema.',
@@ -780,6 +859,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'testing',
     title: 'Testing: pirámide y mocks',
     summary:
       'Cuántas pruebas de cada tipo conviene escribir y cuándo usar mocks.',
@@ -790,6 +870,7 @@ const transversalTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'observability',
     title: 'Logging y observabilidad',
     summary:
       'Cómo saber qué pasa en producción antes de que el usuario lo reporte.',
@@ -799,11 +880,12 @@ const transversalTopics: TheoryTopic[] = [
       'Trazas distribuidas para seguir una request entre servicios.',
     ],
   },
-];
+] as const satisfies readonly TheoryTopic[];
 
 // Entrevista / soft skills
-const interviewTopics: TheoryTopic[] = [
+const interviewTopics = [
   {
+    id: 'system-design',
     title: 'System design: cómo responder',
     summary:
       'Un marco para estructurar cualquier pregunta de diseño de sistemas.',
@@ -814,6 +896,7 @@ const interviewTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'scale-estimates',
     title: 'Estimaciones de escala',
     summary:
       'Hacer números aproximados para justificar decisiones de arquitectura.',
@@ -824,6 +907,7 @@ const interviewTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'behavioral-star',
     title: 'Preguntas de comportamiento (STAR)',
     summary:
       'Responder experiencias pasadas con una estructura clara.',
@@ -834,6 +918,7 @@ const interviewTopics: TheoryTopic[] = [
     ],
   },
   {
+    id: 'technical-decisions',
     title: 'Explicar decisiones técnicas',
     summary:
       'Justificar una elección mostrando los trade-offs, no solo la opción elegida.',
@@ -843,13 +928,16 @@ const interviewTopics: TheoryTopic[] = [
       'Adaptar el nivel de detalle a quien escucha.',
     ],
   },
-];
+] as const satisfies readonly TheoryTopic[];
 
-export const theoryData: TheoryCategory[] = [
+export const theoryData = [
   { id: 'html-css', title: 'HTML / CSS', topics: htmlCssTopics },
   { id: 'javascript', title: 'JavaScript / TypeScript', topics: javascriptTopics },
   { id: 'react', title: 'React', topics: reactTopics },
   { id: 'backend', title: 'Backend / Node', topics: backendTopics },
   { id: 'transversal', title: 'Transversal / Others', topics: transversalTopics },
   { id: 'interview', title: 'Entrevista / soft skills', topics: interviewTopics },
-];
+] as const satisfies readonly TheoryCategory[];
+
+export type TheoryCategoryId = (typeof theoryData)[number]['id'];
+export type TheoryTopicId = (typeof theoryData)[number]['topics'][number]['id'];
