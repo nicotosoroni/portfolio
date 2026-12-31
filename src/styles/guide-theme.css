@@ -70,6 +70,13 @@
 .guide-theme .carousel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .guide-theme .exercises li { margin-bottom: 6px; }
 .guide-theme .exercises strong { color: var(--text); font-weight: 600; }
+.guide-theme .code-block { height: min(560px, 65vh); overflow: auto; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; --sh-identifier: var(--text); --sh-property: var(--text); --sh-jsxliterals: var(--text); --sh-keyword: var(--purple); --sh-string: var(--green); --sh-class: var(--yellow); --sh-entity: var(--accent); --sh-comment: var(--muted); --sh-sign: var(--muted); }
+.guide-theme .code-block code { font: inherit; }
+.guide-theme .code-block:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* On touch the code wraps, so a horizontal swipe changes the page */
+@media (pointer: coarse) {
+  .guide-theme .code-block { white-space: pre-wrap; overflow-wrap: anywhere; touch-action: pan-y; }
+}
 .guide-theme footer { margin-top: 45px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 .guide-theme .home-fab { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border: none; border-radius: 999px; background: #3b82f6; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0, 0, 0, .35); cursor: pointer; transition: transform .3s, background .3s; }
 .guide-theme .home-fab:hover { background: #2563eb; transform: scale(1.1); }
