@@ -1,7 +1,10 @@
+import Carousel from '../../components/Carousel';
 import { useTheoryLanguage } from '../../customHooks/useTheoryLanguage';
 import LanguageSwitch from './LanguageSwitch';
-import TheoryCarousel from './TheoryCarousel';
+import TheoryCard from './TheoryCard';
 import { theoryByLanguage } from './localizedTheory';
+
+const COLUMN_BREAKPOINTS = ['(min-width: 768px)', '(min-width: 1024px)'];
 
 const TheoryView = () => {
   const { language, changeLanguage } = useTheoryLanguage();
@@ -12,10 +15,12 @@ const TheoryView = () => {
         <LanguageSwitch language={language} onChange={changeLanguage} />
       </div>
       {theoryByLanguage[language].map((category) => (
-        <TheoryCarousel
+        <Carousel
           key={category.id}
           title={category.title}
-          topics={category.topics}
+          items={category.topics}
+          breakpoints={COLUMN_BREAKPOINTS}
+          renderItem={(topic) => <TheoryCard topic={topic} />}
         />
       ))}
     </div>

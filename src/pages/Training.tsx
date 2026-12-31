@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { exerciseData } from './Excercises/Exercises';
+import ComponentExamplesView from './ComponentExamples/ComponentExamplesView';
 import TheoryView from './Theory/TheoryView';
 import '../styles/guide-theme.css';
 
-type TrainingTab = 'ejercicios' | 'teoria';
+type TrainingTab = 'ejercicios' | 'teoria' | 'componentes';
 
 const tabs: { id: TrainingTab; label: string }[] = [
   { id: 'ejercicios', label: 'Ejercicios' },
   { id: 'teoria', label: 'Teoría' },
+  { id: 'componentes', label: 'Ejemplos de componentes' },
 ];
 
 const resources: { title: string; description: string }[] = [
@@ -146,6 +148,16 @@ const Training = () => {
         {activeTab === 'teoria' && (
           <div role="tabpanel" id="panel-teoria" aria-labelledby="tab-teoria">
             <TheoryView />
+          </div>
+        )}
+
+        {activeTab === 'componentes' && (
+          <div
+            role="tabpanel"
+            id="panel-componentes"
+            aria-labelledby="tab-componentes"
+          >
+            <ComponentExamplesView />
           </div>
         )}
 
