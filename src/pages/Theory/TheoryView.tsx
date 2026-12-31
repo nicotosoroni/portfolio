@@ -1,10 +1,17 @@
+import { useTheoryLanguage } from '../../customHooks/useTheoryLanguage';
+import LanguageSwitch from './LanguageSwitch';
 import TheoryCarousel from './TheoryCarousel';
-import { theoryData } from './theoryData';
+import { theoryByLanguage } from './localizedTheory';
 
 const TheoryView = () => {
+  const { language, changeLanguage } = useTheoryLanguage();
+
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 space-y-10">
-      {theoryData.map((category) => (
+    <div lang={language} className="w-full max-w-6xl mx-auto px-4 space-y-10">
+      <div className="flex justify-end mt-4">
+        <LanguageSwitch language={language} onChange={changeLanguage} />
+      </div>
+      {theoryByLanguage[language].map((category) => (
         <TheoryCarousel
           key={category.id}
           title={category.title}

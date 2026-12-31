@@ -32,7 +32,7 @@ const useColumns = (): number => {
 
 interface TheoryCarouselProps {
   title: string;
-  topics: TheoryTopic[];
+  topics: readonly TheoryTopic[];
 }
 
 const TheoryCarousel = ({ title, topics }: TheoryCarouselProps) => {
@@ -120,7 +120,7 @@ const TheoryCarousel = ({ title, topics }: TheoryCarouselProps) => {
                 className={`w-full shrink-0 grid gap-4 p-1 auto-rows-fr ${gridColsClass}`}
               >
                 {page.map((topic) => (
-                  <TheoryCard key={topic.title} topic={topic} />
+                  <TheoryCard key={topic.id} topic={topic} />
                 ))}
               </div>
             ))}
